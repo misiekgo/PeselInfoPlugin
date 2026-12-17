@@ -1,0 +1,73 @@
+{extends file="layout.html"}
+{block name=title}LMS: {$layout.pagetitle|striphtml}{/block}
+{block name=module_content}
+
+<style>
+    .pesel-log-danger {
+        font-weight: bold;
+        color: red;
+    }
+</style>
+
+<h1>{$layout.pagetitle}</h1>
+
+<table class="lmsbox lms-ui-background-cycle">
+    <colgroup>
+        <col style="width: 10%;">
+        <col style="width: 40%;">
+        <col style="width: 15%;">
+        <col style="width: 15%;">
+        <col style="width: 20%;">
+    </colgroup>
+
+    <thead>
+        {if $pagination->getTotal() != 0}
+            <tr>
+                <td class="lms-ui-pagination" colspan="5">
+                    {include file="pagination.html"}
+                </td>
+            </tr>
+        {/if}
+        <tr>
+            <td class="bold">PESEL</td>
+            <td class="bold">Klient</td>
+            <td class="bold">Zastrzeżony</td>
+            <td class="bold">Sprawdzający</td>
+            <td class="bold">Data sprawdzenia</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        {foreach $peselInfoLogs as $log}
+            <tr>
+                <td class="bold">{$log->pesel}</td>
+                <td class="bold">
+                    <a href="?m=customerinfo&id={$log->customerID}">
+                        {$log->customerInfoString()}
+                    </a>
+                </td>
+                <td class="bold {if $log->isRestricted}pesel-log-danger{/if}">
+                    {$log->isRestrictedString()}
+                </td>
+                <td class="bold">{$log->userName}</td>
+                <td class="bold">{$log->checkDateString()}</td>
+            </tr>
+            {foreachelse}
+            <tr>
+                <td class="bold text-center" colspan="5">Brak logów</td>
+            </tr>
+        {/foreach}
+    </tbody>
+
+    <tfoot>
+        {if $pagination->getTotal() != 0}
+            <tr>
+                <td class="lms-ui-pagination" colspan="5">
+                    {include file="pagination.html"}
+                </td>
+            </tr>
+        {/if}
+    </tfoot>
+</table>
+
+{/block}
