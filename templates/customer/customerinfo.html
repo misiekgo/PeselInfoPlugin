@@ -1,0 +1,60 @@
+{block name="customeractions" append}
+
+{tab_container id="pesel_info_log" label="PESEL - logi"}
+{$xajax}
+
+<style>
+    .pesel-log-danger {
+        font-weight: bold;
+        color: red;
+    }
+</style>
+
+{tab_header content_id="pesel_info_log_panel"}
+    {tab_header_cell icon="lms-ui-icon-document"}
+        <strong>PESEL - logi</strong>
+    {/tab_header_cell}
+
+    {tab_header_cell}
+
+    {/tab_header_cell}
+{/tab_header}
+
+{tab_contents id="pesel_info_log_panel"}
+<table class="lmsbox lms-ui-background-cycle">
+    <colgroup>
+        <col style="width: 25%;">
+        <col style="width: 25%;">
+        <col style="width: 25%;">
+        <col style="width: 25%;">
+    </colgroup>
+
+    <thead>
+        <tr>
+            <td class="bold text-center">Data sprawdzenia</td>
+            <td class="bold text-center">Czy zastrzeżony</td>
+            <td class="bold text-center">Użytkownik</td>
+            <td class="bold text-center">PESEL</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        {foreach $peselInfoLogs as $log}
+        <tr>
+            <td class="bold text-center">{$log->checkDateString()}</td>
+            <td class="bold text-center {if $log->isRestricted}pesel-log-danger{/if}">{$log->isRestrictedString()}</td>
+            <td class="bold text-center">{$log->userName}</td>
+            <td class="bold text-center">{$log->pesel}</td>
+        </tr>
+        {foreachelse}
+        <tr>
+            <td class="bold text-center" colspan="4">Brak logów</td>
+        </tr>
+        {/foreach}
+
+    </tbody>
+</table>
+{/tab_contents}
+{/tab_container}
+
+{/block}
